@@ -1,0 +1,25 @@
+# Tema: Matjet me Oshiloskop dhe Qarqet RC
+# Data: 18.11.2026
+
+# Pjesa 1: Qarku RC Low-Pass (Integrues)
+Vpp_pjesa1 = 4000.0        # V (siç eshte shkruar ne flete)
+f_pjesa1_khz = 1.0         # kHz
+ndarje_vert_1 = 1.0        # V / ndarje
+t_div_1_ms = 0.5           # ms / div
+ndarje_hor_1 = 2.0         # ndarje per periode
+
+T_pjesa1_s = ndarje_hor_1 * (t_div_1_ms * 1e-3)  # 0.001 s (1 ms)
+f_pjesa1_hz = 1.0 / T_pjesa1_s                     # 1000 Hz (1 kHz)
+
+# Pjesa 2: Qarku RC High-Pass (Diferencues) & Matjet ne oshiloskop
+f_pjesa2_khz = 1.0         # kHz
+v_matur_2 = 0.007          # V
+periofa_2 = 0.54           # siç eshte shenuar ne flete
+ndarje_hor_2 = 5.4         # ndarje (0.1 -> 5.4 ndarje)
+ndarje_vert_2 = 8.0        # ndarje (0.5 -> 8 ndarje = 4 V)
+
+# Tabela e kondensatoreve (T ne sekonda, f ne Hz)
+kondensatoret = [1, 2, 3, 4]
+T_kond_s = [3e-6, 6e-6, 2e-6, 1e-6]
+f_flete_hz = [110.7e3, 333.3e3, 300e3, 1e6]
+f_llogaritur_hz = [1.0 / t for t in T_kond_s]
